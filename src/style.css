@@ -1,0 +1,300 @@
+:root {
+  --paper: #faf8f5;
+  --ink: #18181b;
+  --ink-muted: #3f3f46;
+  --hairline: rgb(0 0 0 / 6%);
+  --glass: rgb(255 255 255 / 70%);
+  --glass-edge: rgb(255 255 255 / 90%);
+  --bar-glass: rgb(255 255 255 / 12%);
+  --bar-edge: rgb(255 255 255 / 35%);
+
+  --aura-magenta: #e84393;
+  --aura-rose: #fd79a8;
+  --aura-peach: #f0932b;
+  --aura-cyan: #00cec9;
+
+  --font-story: "Playfair Display Variable", serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --text-story: 16px;
+  --leading-story: 28px;
+  --text-wordmark: 22px;
+  --text-label: 11px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+
+  --bar-height: 56px;
+  --status-height: 32px;
+  --manuscript-width: 960px;
+  --helm-size: 22px;
+  --reveal-duration: 150ms;
+  --reveal-blur: 6px;
+  --turn-per-word: 24deg;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --dot-size: 6px;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  -webkit-font-smoothing: antialiased;
+
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    z-index: -1;
+    background: url("./backdrop.svg") center / cover;
+  }
+
+  &::after {
+    z-index: 10;
+    background-image: var(--grain);
+    mix-blend-mode: multiply;
+    opacity: 0.14;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--aura-rose) 25%, transparent);
+}
+
+.top-bar,
+.status-line {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-lg);
+  background: var(--bar-glass);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.top-bar {
+  top: 0;
+  height: var(--bar-height);
+  border-bottom: 1px solid var(--bar-edge);
+}
+
+.status-line {
+  bottom: 0;
+  height: var(--status-height);
+  border-top: 1px solid var(--bar-edge);
+  color: var(--ink-muted);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-story);
+  font-size: var(--text-wordmark);
+  font-style: italic;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: var(--space-sm);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--aura-magenta), var(--aura-peach));
+    box-shadow: 0 0 var(--space-sm) var(--aura-magenta);
+  }
+}
+
+.engine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.engine-name,
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--ink);
+
+  &::before {
+    content: "";
+    width: var(--dot-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--aura-cyan);
+    box-shadow: 0 0 var(--dot-size) var(--aura-cyan);
+  }
+}
+
+.engine-name {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-md);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  height: 100vh;
+  padding: calc(var(--bar-height) + var(--space-lg)) var(--space-lg) calc(var(--status-height) + var(--space-lg));
+  box-sizing: border-box;
+}
+
+.manuscript {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--manuscript-width), 100%);
+  box-sizing: border-box;
+  padding: var(--space-lg) 0 var(--space-lg) calc(var(--space-xl) + var(--space-lg));
+  border-radius: var(--radius-card);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 25px 60px -15px rgb(0 0 0 / 7%),
+    0 2px 8px rgb(0 0 0 / 3%);
+}
+
+.wake {
+  position: absolute;
+  inset-block: var(--space-xl);
+  left: var(--space-xl);
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--aura-magenta), var(--aura-peach), color-mix(in oklab, var(--ink) 15%, transparent));
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--progress, 0) * 100%);
+    transition: top var(--reveal-duration) ease-out;
+    left: 50%;
+    translate: -50% -50%;
+    width: 10px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--aura-magenta);
+    box-shadow: 0 0 10px var(--aura-magenta);
+  }
+}
+
+.story {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--space-lg) var(--space-xl) var(--space-lg) 0;
+  font-family: var(--font-story);
+  font-size: var(--text-story);
+  line-height: var(--leading-story);
+  letter-spacing: -0.02em;
+
+  em {
+    font-weight: 500;
+  }
+}
+
+.word {
+  opacity: 0;
+  filter: blur(var(--reveal-blur));
+  transition:
+    filter var(--reveal-duration) ease-out,
+    opacity var(--reveal-duration) ease-out;
+
+  &.shown {
+    opacity: 1;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.helm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--helm-size);
+  aspect-ratio: 1;
+  margin: calc(var(--helm-size) / -2);
+  color: var(--ink-muted);
+  cursor: grab;
+  touch-action: none;
+
+  &[data-dragging] {
+    cursor: grabbing;
+    color: var(--ink);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(var(--aura-magenta), var(--aura-peach), var(--aura-cyan), var(--aura-magenta));
+    filter: blur(8px);
+    opacity: 0.75;
+  }
+
+  svg {
+    width: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    rotate: calc(var(--turn, 0) * var(--turn-per-word));
+    transition: rotate var(--reveal-duration) ease-out;
+  }
+
+  .spokes {
+    stroke-width: 1.5;
+  }
+
+  .handles {
+    stroke-width: 3.5;
+  }
+
+  .rim {
+    stroke-width: 2.25;
+  }
+
+  .hub {
+    fill: var(--aura-magenta);
+    stroke: none;
+  }
+}

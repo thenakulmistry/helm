@@ -1,0 +1,15 @@
+# Ignore everything at the top level, then allow only what the project needs.
+/*
+!/src/
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/.prettierrc
+!/.prettierignore
+!/.gitignore
+
+# Never commit these, even inside allowed folders.
+.env
+*.log
+.DS_Store

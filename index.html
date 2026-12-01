@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Helm</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <p class="wordmark">Helm</p>
+      <div class="engine">
+        <p class="engine-name">Simulated</p>
+        <p class="stats">
+          <span id="speed">– tok/s</span>
+          <span id="latency">– ms</span>
+          <span id="word-count">– words</span>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <article class="manuscript">
+        <div class="wake" id="wake"></div>
+        <p class="story" id="story">
+          <span class="helm" id="helm">
+            <svg viewBox="-24 -24 48 48" aria-hidden="true">
+              <path class="spokes" d="M0-20V20M-20 0H20M-14.1-14.1L14.1 14.1M-14.1 14.1L14.1-14.1" />
+              <path
+                class="handles"
+                d="M0-15V-21M0 15V21M-15 0H-21M15 0H21M-10.6-10.6L-14.8-14.8M10.6 10.6L14.8 14.8M-10.6 10.6L-14.8 14.8M10.6-10.6L14.8-14.8"
+              />
+              <circle class="rim" r="13" />
+              <circle class="hub" r="4" />
+            </svg>
+          </span>
+          <span id="opening"
+            >The <em>Corsair Vanta</em> had been drifting in the Kessler belt for eleven days when the docking lights came on by themselves.</span
+          >
+        </p>
+      </article>
+    </main>
+
+    <footer class="status-line">
+      <p class="status" id="status">Ready</p>
+      <p>Drag the wheel down to read on, up to take words back.</p>
+    </footer>
+  </body>
+</html>

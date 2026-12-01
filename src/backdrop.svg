@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="swoosh">
+      <stop offset="0" stop-color="#ff1fb4" />
+      <stop offset="0.45" stop-color="#ff4f9a" />
+      <stop offset="0.75" stop-color="#ffb347" />
+      <stop offset="1" stop-color="#fff6ea" />
+    </linearGradient>
+    <filter id="grainy" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300">
+      <feGaussianBlur stdDeviation="55" result="soft" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="soft" in2="noise" scale="150" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <rect width="1440" height="900" fill="#efedeb" />
+  <g filter="url(#grainy)">
+    <path d="M60 600C300 140 900 60 1520 380" fill="none" stroke="url(#swoosh)" stroke-width="240" stroke-linecap="round" />
+    <ellipse cx="1180" cy="940" rx="520" ry="250" fill="#ff3d6e" />
+    <ellipse cx="80" cy="860" rx="300" ry="160" fill="#ff7a59" opacity="0.7" />
+  </g>
+</svg>
